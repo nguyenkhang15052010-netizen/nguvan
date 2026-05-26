@@ -1,0 +1,2601 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRANG WEB CỦA KHANG</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+/* ===== RESET & BASE ===== */
+:root {
+    --gold: #d4af37;
+    --gold-light: #f0d060;
+    --gold-dark: #a8872c;
+    --bg-primary: #0a0a0c;
+    --bg-secondary: #111114;
+    --bg-card: rgba(255,255,255,0.04);
+    --text-primary: #f0ede6;
+    --text-secondary: #b8b4aa;
+    --text-muted: #7a7770;
+    --accent-glow: rgba(212,175,55,0.3);
+    --font-heading: 'Playfair Display', Georgia, serif;
+    --font-body: 'Lora', 'EB Garamond', Georgia, serif;
+}
+
+html.light {
+    --bg-primary: #faf8f3;
+    --bg-secondary: #f0ece3;
+    --bg-card: rgba(0,0,0,0.04);
+    --text-primary: #1a1816;
+    --text-secondary: #4a4640;
+    --text-muted: #8a8680;
+    --accent-glow: rgba(212,175,55,0.15);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    overflow-x: hidden;
+}
+
+::selection {
+    background: var(--gold);
+    color: #000;
+}
+
+/* ===== PRELOADER ===== */
+.preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: #0a0a0c;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+.preloader.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.preloader-ring {
+    width: 60px;
+    height: 60px;
+    border: 3px solid rgba(212,175,55,0.15);
+    border-top-color: var(--gold);
+    border-radius: 50%;
+    animation: spinRing 1s linear infinite;
+}
+
+.preloader-text {
+    font-family: var(--font-heading);
+    color: var(--gold);
+    font-size: 14px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-top: 25px;
+    opacity: 0.7;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes spinRing {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+}
+
+/* ===== HEADER ===== */
+.header {
+    height: 100vh;
+    min-height: 600px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+}
+
+.header-bg {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(180deg, rgba(10,10,12,0.3) 0%, rgba(10,10,12,0.6) 50%, rgba(10,10,12,0.95) 100%),
+        url(https://vandieuhay.net/wp-vdh/uploads/2023/01/nguyen-trai-1.png) no-repeat center/cover;
+    filter: sepia(0.3) saturate(0.8);
+    animation: slowZoom 20s ease-in-out infinite alternate;
+}
+
+@keyframes slowZoom {
+    from { transform: scale(1); }
+    to { transform: scale(1.08); }
+}
+
+/* ===== PARTICLES ===== */
+.particles-canvas {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.header-content {
+    position: relative;
+    z-index: 2;
+    padding: 20px;
+    max-width: 900px;
+}
+
+.header-lesson {
+    font-family: var(--font-heading);
+    font-size: clamp(14px, 2.5vw, 18px);
+    font-weight: 700;
+    color: #e87a2e;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 0.3s;
+}
+
+.header-ornament {
+    width: 60px;
+    height: 2px;
+    background: var(--gold);
+    margin: 0 auto 30px;
+    position: relative;
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 0.5s;
+}
+
+.header-ornament::before,
+.header-ornament::after {
+    content: '';
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: var(--gold);
+    border-radius: 50%;
+    top: -3px;
+}
+
+.header-ornament::before { left: -12px; }
+.header-ornament::after { right: -12px; }
+
+.title {
+    font-family: var(--font-heading);
+    font-size: clamp(48px, 10vw, 120px);
+    font-weight: 900;
+    color: var(--gold);
+    text-shadow:
+        0 0 30px rgba(212,175,55,0.4),
+        0 2px 4px rgba(0,0,0,0.5);
+    letter-spacing: 6px;
+    overflow: hidden;
+    border-right: 3px solid var(--gold);
+    white-space: nowrap;
+    width: 0;
+    margin: 0 auto;
+    animation: typing 2s steps(12) forwards, blink 0.8s step-end infinite;
+}
+
+@keyframes typing {
+    from { width: 0; }
+    to { width: 100%; }
+}
+
+@keyframes blink {
+    50% { border-color: transparent; }
+}
+
+.subtitle-line {
+    font-family: var(--font-heading);
+    font-style: italic;
+    font-size: clamp(14px, 3vw, 20px);
+    color: var(--text-secondary);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-top: 10px;
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 1.8s;
+}
+
+.quote {
+    font-family: var(--font-heading);
+    font-style: italic;
+    font-size: clamp(18px, 3.5vw, 28px);
+    color: var(--text-primary);
+    margin: 25px 0;
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 2.2s;
+}
+
+.quote::before,
+.quote::after {
+    color: var(--gold);
+    font-size: 1.3em;
+}
+
+.quote::before { content: '\201C '; }
+.quote::after { content: ' \201D'; }
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 36px;
+    background: transparent;
+    border: 2px solid var(--gold);
+    border-radius: 0;
+    color: var(--gold);
+    text-decoration: none;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: all 0.4s ease;
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 2.8s;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: var(--gold);
+    color: #000;
+    box-shadow: 0 0 30px var(--accent-glow);
+    transform: translateY(-2px);
+}
+
+.btn i {
+    transition: transform 0.3s;
+}
+
+.btn:hover i {
+    transform: translateX(4px);
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 3.5s, bounce 2s infinite 4.5s;
+}
+
+.scroll-indicator i {
+    color: var(--gold);
+    font-size: 24px;
+    opacity: 0.6;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(10px); }
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,10,12,0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(212,175,55,0.15);
+    padding: 0;
+    transition: transform 0.35s ease, background 0.3s;
+}
+
+.navbar.nav-hidden {
+    transform: translateY(-100%);
+}
+
+html.light .navbar {
+    background: rgba(250,248,243,0.9);
+    border-bottom: 1px solid rgba(212,175,55,0.3);
+}
+
+.nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0;
+    padding: 0 20px;
+}
+
+.hamburger {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--gold);
+    font-size: 22px;
+    cursor: pointer;
+    padding: 16px 5px;
+    margin-left: auto;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 0;
+}
+
+.navbar a {
+    color: var(--text-secondary);
+    padding: 18px 22px;
+    text-decoration: none;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: all 0.3s;
+    position: relative;
+    white-space: nowrap;
+}
+
+.navbar a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 2px;
+    background: var(--gold);
+    transition: width 0.3s;
+}
+
+.navbar a:hover,
+.navbar a.active {
+    color: var(--gold);
+}
+
+.navbar a:hover::after,
+.navbar a.active::after {
+    width: 60%;
+}
+
+/* ===== SECTIONS ===== */
+.section {
+    padding: 100px 8%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.section-header h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(32px, 6vw, 72px);
+    font-weight: 900;
+    color: var(--gold);
+    margin-bottom: 15px;
+    letter-spacing: 2px;
+}
+
+.section-divider {
+    width: 80px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 0 auto;
+}
+
+.section-subtitle {
+    font-family: var(--font-heading);
+    font-style: italic;
+    color: var(--text-muted);
+    font-size: 18px;
+    margin-top: 15px;
+}
+
+/* ===== CARD (CUỘC ĐỜI & VĂN HỌC) ===== */
+.bio-card {
+    display: flex;
+    gap: 50px;
+    align-items: flex-start;
+    background: var(--bg-card);
+    padding: 50px;
+    border-radius: 4px;
+    border: 1px solid rgba(212,175,55,0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.bio-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(180deg, var(--gold), transparent);
+}
+
+.bio-image {
+    flex-shrink: 0;
+}
+
+.bio-image img {
+    width: 300px;
+    border-radius: 4px;
+    box-shadow:
+        0 20px 40px rgba(0,0,0,0.3),
+        0 0 0 1px rgba(212,175,55,0.2);
+    transition: all 0.5s;
+    filter: sepia(0.2) saturate(0.9);
+}
+
+.bio-image img:hover {
+    transform: scale(1.03);
+    box-shadow:
+        0 25px 50px rgba(0,0,0,0.4),
+        0 0 30px var(--accent-glow);
+    filter: sepia(0) saturate(1);
+}
+
+.bio-text p {
+    font-size: 17px;
+    line-height: 2;
+    margin-bottom: 18px;
+    color: var(--text-secondary);
+    text-align: justify;
+}
+
+.bio-text p:first-child::first-letter {
+    font-family: var(--font-heading);
+    font-size: 3.2em;
+    float: left;
+    line-height: 1;
+    margin-right: 10px;
+    margin-top: 5px;
+    color: var(--gold);
+    font-weight: 700;
+}
+
+/* ===== STATS SECTION ===== */
+.stats-section {
+    background: var(--bg-secondary);
+    padding: 70px 8%;
+    border-top: 1px solid rgba(212,175,55,0.08);
+    border-bottom: 1px solid rgba(212,175,55,0.08);
+}
+
+.stats-grid {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    text-align: center;
+}
+
+.stat-item {
+    padding: 20px 10px;
+}
+
+.stat-number {
+    font-family: var(--font-heading);
+    font-size: clamp(36px, 5vw, 56px);
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 10px;
+}
+
+.stat-number .counter {
+    display: inline;
+}
+
+.stat-label {
+    font-family: var(--font-heading);
+    font-size: 14px;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* ===== TIMELINE ===== */
+.timeline-section {
+    background: var(--bg-secondary);
+    padding: 100px 8%;
+}
+
+.timeline {
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+    padding: 20px 0;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg, transparent, var(--gold), var(--gold), transparent);
+}
+
+.tl-item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 50px;
+    position: relative;
+}
+
+.tl-item:nth-child(odd) {
+    flex-direction: row-reverse;
+    text-align: right;
+}
+
+.tl-item:nth-child(odd) .tl-content {
+    padding-right: 60px;
+    padding-left: 0;
+}
+
+.tl-item:nth-child(even) .tl-content {
+    padding-left: 60px;
+}
+
+.tl-content {
+    flex: 1;
+}
+
+.tl-dot {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 16px;
+    height: 16px;
+    background: var(--gold);
+    border-radius: 50%;
+    border: 3px solid var(--bg-primary);
+    z-index: 2;
+    box-shadow: 0 0 15px var(--accent-glow);
+}
+
+html.light .tl-dot {
+    border-color: var(--bg-secondary);
+}
+
+.tl-year {
+    font-family: var(--font-heading);
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--gold);
+    margin-bottom: 8px;
+}
+
+.tl-title {
+    font-family: var(--font-heading);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+}
+
+.tl-desc {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--text-secondary);
+}
+
+/* ===== TÁC PHẨM ===== */
+.works {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.work-item {
+    width: 260px;
+    aspect-ratio: 3/4;
+    position: relative;
+    overflow: hidden;
+    border-radius: 4px;
+    cursor: pointer;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+    transition: all 0.4s ease;
+    border: 1px solid rgba(212,175,55,0.1);
+}
+
+.work-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(80%) sepia(20%);
+    transition: all 0.6s ease;
+}
+
+.overlay {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 25px 15px 20px;
+    background: linear-gradient(transparent, rgba(0,0,0,0.9));
+}
+
+.work-title {
+    font-family: var(--font-heading);
+    color: var(--gold);
+    font-weight: 700;
+    text-align: center;
+    font-size: 15px;
+    letter-spacing: 1px;
+}
+
+.work-item:hover img {
+    filter: grayscale(0%) sepia(0%);
+    transform: scale(1.1);
+}
+
+.work-item:hover {
+    transform: translateY(-10px);
+    box-shadow:
+        0 25px 50px rgba(0,0,0,0.4),
+        0 0 25px var(--accent-glow);
+}
+
+.work-item.active {
+    box-shadow:
+        0 0 0 2px var(--gold),
+        0 25px 50px rgba(0,0,0,0.4);
+    transform: translateY(-10px);
+}
+
+.work-item.active img {
+    filter: grayscale(0%) sepia(0%);
+}
+
+.work-display {
+    max-width: 900px;
+    margin: 50px auto 0;
+    background: var(--bg-card);
+    padding: 40px;
+    border-radius: 4px;
+    display: none;
+    border: 1px solid rgba(212,175,55,0.15);
+    border-left: 4px solid var(--gold);
+    animation: slideDown 0.4s ease;
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.work-display h3 {
+    font-family: var(--font-heading);
+    color: var(--gold);
+    font-size: 24px;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+}
+
+.full-text {
+    max-height: 450px;
+    overflow-y: auto;
+    padding-right: 15px;
+    line-height: 2;
+    font-size: 16px;
+    text-align: justify;
+    color: var(--text-secondary);
+    white-space: pre-line;
+}
+
+.full-text::-webkit-scrollbar { width: 5px; }
+.full-text::-webkit-scrollbar-track { background: rgba(255,255,255,0.05); }
+.full-text::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 10px; }
+
+/* ===== DI SẢN ===== */
+.legacy-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.legacy-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(212,175,55,0.1);
+    padding: 35px 30px;
+    border-radius: 4px;
+    text-align: center;
+    transition: all 0.4s;
+    position: relative;
+    overflow: hidden;
+}
+
+.legacy-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: 0;
+    transition: opacity 0.4s;
+}
+
+.legacy-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(212,175,55,0.3);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+}
+
+.legacy-card:hover::after { opacity: 1; }
+
+.legacy-icon {
+    font-size: 36px;
+    color: var(--gold);
+    margin-bottom: 20px;
+}
+
+.legacy-card h3 {
+    font-family: var(--font-heading);
+    font-size: 20px;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+}
+
+.legacy-card p {
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--text-secondary);
+}
+
+/* ===== QUOTE BANNER ===== */
+.quote-banner {
+    padding: 80px 8%;
+    background: var(--bg-secondary);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.quote-banner::before {
+    content: '\201C';
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--font-heading);
+    font-size: 200px;
+    color: var(--gold);
+    opacity: 0.07;
+    line-height: 1;
+}
+
+.quote-text {
+    font-family: var(--font-heading);
+    font-style: italic;
+    font-size: clamp(20px, 3.5vw, 32px);
+    color: var(--text-primary);
+    max-width: 800px;
+    margin: 0 auto 20px;
+    line-height: 1.6;
+    position: relative;
+    z-index: 1;
+}
+
+.quote-author {
+    font-family: var(--font-heading);
+    color: var(--gold);
+    font-size: 18px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+/* ===== BACK TO TOP ===== */
+.back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 90;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--gold);
+    color: #000;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 20px rgba(212,175,55,0.4);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: all 0.4s ease;
+}
+
+.back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.back-to-top:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(212,175,55,0.6);
+}
+
+/* ===== PROGRESS BAR ===== */
+.progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-light));
+    z-index: 200;
+    width: 0;
+    transition: width 0.1s linear;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+    background: var(--bg-secondary);
+    border-top: 1px solid rgba(212,175,55,0.2);
+    padding: 70px 8% 30px;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 50px;
+}
+
+.footer-logo {
+    font-family: var(--font-heading);
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--gold);
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+.footer-column p {
+    color: var(--text-secondary);
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+.footer-column h3 {
+    font-family: var(--font-heading);
+    color: var(--gold);
+    font-size: 16px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.footer-links {
+    list-style: none;
+}
+
+.footer-links li { margin-bottom: 10px; }
+
+.footer-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 15px;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.footer-links a::before {
+    content: '';
+    width: 0;
+    height: 1px;
+    background: var(--gold);
+    transition: width 0.3s;
+}
+
+.footer-links a:hover { color: var(--gold); }
+.footer-links a:hover::before { width: 15px; }
+
+.social-links {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.social-links a {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(212,175,55,0.3);
+    border-radius: 50%;
+    color: var(--text-muted);
+    font-size: 16px;
+    transition: all 0.3s;
+    text-decoration: none;
+}
+
+.social-links a:hover {
+    color: var(--gold);
+    border-color: var(--gold);
+    background: rgba(212,175,55,0.1);
+    transform: translateY(-3px);
+}
+
+.footer-bottom {
+    text-align: center;
+    color: var(--text-muted);
+    margin-top: 50px;
+    padding-top: 25px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+html.light .footer-bottom {
+    border-top-color: rgba(0,0,0,0.08);
+}
+
+/* ===== SCROLL ANIMATIONS ===== */
+.fade-up {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.fade-up.show { opacity: 1; transform: translateY(0); }
+
+.fade-scale {
+    opacity: 0;
+    transform: scale(0.96);
+    transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.fade-scale.show { opacity: 1; transform: scale(1); }
+
+.fade-left {
+    opacity: 0;
+    transform: translateX(-30px);
+    transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.fade-left.show { opacity: 1; transform: translateX(0); }
+
+.fade-right {
+    opacity: 0;
+    transform: translateX(30px);
+    transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.fade-right.show { opacity: 1; transform: translateX(0); }
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== QUIZ SECTION ===== */
+.quiz-section {
+    background: var(--bg-secondary);
+    padding: 100px 8%;
+}
+
+.quiz-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.quiz-progress {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 35px;
+}
+
+.quiz-progress-bar {
+    flex: 1;
+    height: 6px;
+    background: rgba(212,175,55,0.15);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.quiz-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-light));
+    border-radius: 3px;
+    transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    width: 0%;
+}
+
+.quiz-progress-text {
+    font-family: var(--font-heading);
+    font-size: 14px;
+    color: var(--gold);
+    letter-spacing: 1px;
+    white-space: nowrap;
+    min-width: 50px;
+    text-align: right;
+}
+
+.quiz-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(212,175,55,0.12);
+    border-radius: 6px;
+    padding: 40px 35px;
+    position: relative;
+    overflow: hidden;
+}
+
+.quiz-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-light));
+}
+
+.quiz-question-number {
+    font-family: var(--font-heading);
+    font-size: 13px;
+    color: var(--gold);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    opacity: 0.8;
+}
+
+.quiz-question {
+    font-family: var(--font-heading);
+    font-size: clamp(18px, 3vw, 22px);
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+.quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.quiz-option {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 20px;
+    background: rgba(212,175,55,0.04);
+    border: 1px solid rgba(212,175,55,0.1);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 16px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    user-select: none;
+}
+
+.quiz-option:hover:not(.disabled) {
+    border-color: rgba(212,175,55,0.4);
+    background: rgba(212,175,55,0.08);
+    color: var(--text-primary);
+    transform: translateX(4px);
+}
+
+.quiz-option .option-letter {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 2px solid rgba(212,175,55,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--gold);
+    transition: all 0.3s;
+}
+
+.quiz-option.correct {
+    border-color: #4ade80;
+    background: rgba(74,222,128,0.1);
+    color: var(--text-primary);
+}
+
+.quiz-option.correct .option-letter {
+    background: #4ade80;
+    border-color: #4ade80;
+    color: #000;
+}
+
+.quiz-option.wrong {
+    border-color: #f87171;
+    background: rgba(248,113,113,0.1);
+    color: var(--text-secondary);
+    opacity: 0.8;
+}
+
+.quiz-option.wrong .option-letter {
+    background: #f87171;
+    border-color: #f87171;
+    color: #fff;
+}
+
+.quiz-option.disabled {
+    cursor: default;
+    pointer-events: none;
+}
+
+.quiz-explanation {
+    margin-top: 20px;
+    padding: 16px 20px;
+    border-left: 3px solid var(--gold);
+    background: rgba(212,175,55,0.05);
+    border-radius: 0 4px 4px 0;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    display: none;
+    animation: slideDown 0.35s ease;
+}
+
+.quiz-explanation i {
+    color: var(--gold);
+    margin-right: 6px;
+}
+
+.quiz-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 25px;
+    gap: 15px;
+}
+
+.quiz-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 28px;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    border: 2px solid var(--gold);
+    background: transparent;
+    color: var(--gold);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.quiz-btn:hover {
+    background: var(--gold);
+    color: #000;
+    box-shadow: 0 0 20px var(--accent-glow);
+}
+
+.quiz-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.quiz-btn.primary {
+    background: var(--gold);
+    color: #000;
+}
+
+.quiz-btn.primary:hover {
+    background: var(--gold-light);
+    box-shadow: 0 0 25px var(--accent-glow);
+}
+
+/* Quiz Result */
+.quiz-result {
+    text-align: center;
+    display: none;
+    animation: slideDown 0.5s ease;
+}
+
+.quiz-result-icon {
+    font-size: 56px;
+    margin-bottom: 20px;
+}
+
+.quiz-result-score {
+    font-family: var(--font-heading);
+    font-size: clamp(40px, 8vw, 64px);
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 10px;
+}
+
+.quiz-result-label {
+    font-family: var(--font-heading);
+    font-size: 18px;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+}
+
+.quiz-result-message {
+    font-size: 16px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 30px;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+@media (max-width: 600px) {
+    .quiz-card { padding: 28px 20px; }
+    .quiz-option { padding: 14px 16px; font-size: 15px; }
+    .quiz-nav { flex-direction: column; }
+    .quiz-btn { width: 100%; justify-content: center; }
+}
+
+/* ===== HUB SECTION ===== */
+.hub-section {
+    padding: 100px 8% 80px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.hub-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+.hub-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(212,175,55,0.1);
+    border-radius: 10px;
+    padding: 36px 24px 30px;
+    cursor: pointer;
+    transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+}
+
+.hub-card::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: 11px;
+    padding: 2px;
+    background: linear-gradient(135deg, rgba(212,175,55,0.5), transparent 50%, rgba(212,175,55,0.3));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.45s;
+}
+
+.hub-card:hover::before {
+    opacity: 1;
+}
+
+.hub-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 24px 50px rgba(0,0,0,0.35), 0 0 40px var(--accent-glow);
+}
+
+.hub-card:active {
+    transform: translateY(-4px) scale(0.98);
+}
+
+.hub-card-num {
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    font-family: var(--font-heading);
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+    opacity: 0.4;
+}
+
+.hub-card-icon {
+    font-size: 42px;
+    color: var(--gold);
+    margin-bottom: 18px;
+    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), filter 0.45s;
+    display: inline-block;
+    filter: drop-shadow(0 0 0px transparent);
+}
+
+.hub-card:hover .hub-card-icon {
+    transform: scale(1.18) translateY(-2px);
+    filter: drop-shadow(0 4px 12px rgba(212,175,55,0.4));
+}
+
+.hub-card-title {
+    font-family: var(--font-heading);
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+}
+
+.hub-card-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+/* ===== PAGE NAVIGATION ===== */
+.nav-back-btn {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+    background: none;
+    border: none;
+    color: var(--gold);
+    font-family: var(--font-heading);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    padding: 8px 14px;
+    border-radius: 4px;
+    transition: all 0.3s;
+    white-space: nowrap;
+}
+
+.nav-back-btn:hover {
+    color: var(--gold-light);
+    background: rgba(212,175,55,0.08);
+}
+
+.nav-back-btn i {
+    transition: transform 0.3s;
+    font-size: 12px;
+}
+
+.nav-back-btn:hover i {
+    transform: translateX(-3px);
+}
+
+@keyframes pageIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.page-active {
+    animation: pageIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+    .bio-card {
+        flex-direction: column;
+        padding: 30px;
+        text-align: center;
+    }
+    .bio-image img {
+        width: 100%;
+        max-width: 350px;
+    }
+    .bio-text p:first-child::first-letter {
+        float: none;
+        font-size: 1em;
+        margin: 0;
+    }
+    .bio-text p { text-align: left; }
+    .timeline::before { left: 20px; }
+    .tl-item,
+    .tl-item:nth-child(odd) {
+        flex-direction: column;
+        text-align: left;
+        padding-left: 50px;
+    }
+    .tl-item:nth-child(odd) .tl-content,
+    .tl-item:nth-child(even) .tl-content { padding: 0; }
+    .tl-dot { left: 20px; top: 5px; }
+    .footer-container { grid-template-columns: 1fr; gap: 35px; }
+    .section { padding: 70px 5%; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .hub-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .hub-card { padding: 28px 18px 24px; }
+    .hub-card-icon { font-size: 34px; }
+    .hub-card-title { font-size: 17px; }
+}
+
+@media (max-width: 768px) {
+    .hamburger { display: block; }
+    .nav-inner {
+        justify-content: space-between;
+        flex-wrap: nowrap;
+    }
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: rgba(10,10,12,0.97);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        flex-direction: column;
+        border-bottom: 1px solid rgba(212,175,55,0.2);
+        padding: 10px 0;
+    }
+    html.light .nav-links {
+        background: rgba(250,248,243,0.97);
+    }
+    .nav-links.open { display: flex; }
+    .navbar a {
+        padding: 14px 25px;
+        width: 100%;
+        text-align: center;
+        font-size: 14px;
+    }
+    .navbar a::after { display: none; }
+    .nav-brand { display: block; }
+    .nav-back-btn { left: 10px; font-size: 12px; padding: 6px 10px; }
+}
+
+@media (max-width: 600px) {
+    .work-item {
+        width: 100%;
+        max-width: 300px;
+        aspect-ratio: 3/4;
+    }
+    .work-display { padding: 25px; }
+    .section-header h2 { font-size: clamp(28px, 8vw, 50px); }
+    .quote-banner { padding: 50px 5%; }
+    .legacy-grid { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .stat-label { font-size: 12px; letter-spacing: 1px; }
+    .back-to-top { bottom: 20px; right: 20px; width: 42px; height: 42px; }
+    .hub-grid { grid-template-columns: 1fr 1fr; }
+    .hub-section { padding: 70px 5% 60px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== PRELOADER ===== -->
+<div class="preloader" id="preloader">
+    <div class="preloader-ring"></div>
+    <div class="preloader-text">Nguyễn Trãi</div>
+</div>
+
+<!-- ===== PROGRESS BAR ===== -->
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- ===== HEADER ===== -->
+<div class="header">
+    <div class="header-bg"></div>
+    <canvas class="particles-canvas" id="particlesCanvas"></canvas>
+    <div class="header-content">
+        <div class="header-ornament"></div>
+        <p class="header-lesson">Bài 7. ANH HÙNG VÀ NGHỆ SĨ</p>
+        <h1 class="title">NGUYỄN TRÃI</h1>
+        <p class="subtitle-line" style="color:#e87a2e;">1380 &mdash; 1442 &bull; Danh nhân văn hóa thế giới</p>
+        <p class="quote" style="color:var(--gold);">&ldquo;Trọn hay:<br>Đem đại nghĩa để thắng hung tàn;<br>Lấy chí nhân để thay cường bạo&rdquo;<br><span style="font-size:0.65em;letter-spacing:2px;opacity:0.7;margin-top:6px;display:inline-block;">(Bình Ngô đại cáo)</span></p>
+        <a href="javascript:void(0)" class="btn" data-section="cuocdoi">
+            Khám phá ngay <i class="fa-solid fa-arrow-right"></i>
+        </a>
+    </div>
+    <div class="scroll-indicator">
+        <i class="fa-solid fa-chevron-down"></i>
+    </div>
+</div>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar" id="mainNav">
+    <button class="nav-back-btn" id="navBackBtn">
+        <i class="fa-solid fa-arrow-left"></i> Trang chủ
+    </button>
+    <div class="nav-inner">
+        <span class="nav-brand" style="font-family:var(--font-heading);color:var(--gold);font-weight:900;font-size:16px;letter-spacing:2px;display:none;">NT</span>
+        <button class="hamburger" id="hamburgerBtn" aria-label="Menu">
+            <i class="fa-solid fa-bars" id="hamburgerIcon"></i>
+        </button>
+        <div class="nav-links" id="navLinks">
+            <a href="javascript:void(0)" data-section="cuocdoi">Cuộc đời</a>
+            <a href="javascript:void(0)" data-section="timeline">Niên biểu</a>
+            <a href="javascript:void(0)" data-section="vanhoc">Văn học</a>
+            <a href="javascript:void(0)" data-section="tacpham">Tác phẩm</a>
+            <a href="javascript:void(0)" data-section="disan">Di sản</a>
+            <a href="javascript:void(0)" data-section="tracnghiem">Trắc nghiệm</a>
+        </div>
+    </div>
+</nav>
+
+<!-- ===== CUỘC ĐỜI ===== -->
+<section id="cuocdoi" class="section">
+    <div class="section-header fade-up">
+        <h2>Cuộc Đời</h2>
+        <div class="section-divider"></div>
+        <p class="section-subtitle">Cuộc đời vĩ đại của một bậc anh hùng dân tộc</p>
+    </div>
+    <div class="bio-card fade-scale">
+        <div class="bio-image">
+            <img src="https://th.bing.com/th/id/R.b730fb26baa7e01e14b28fb25ab24e53?rik=Ef%2b7L%2f9kwVbQHQ&riu=http%3a%2f%2fvietnamdefence.com%2fweb%2fUploaded%2fvnd%2f20090921%2fNguyentrai_01.jpg&ehk=PVxXcg8xFul3razCXX59lAjRjpUU3MAXiHGLtHBWsoE%3d&risl=&pid=ImgRaw&r=0" alt="Chân dung Nguyễn Trãi">
+        </div>
+        <div class="bio-text">
+            <p class="fade-up">
+                Nguyễn Trãi (1380 – 1442), hiệu là Ức Trai, không chỉ là một thiên tài toàn năng
+                mà còn là một nhân vật lịch sử lỗi lạc, người đã để lại dấu ấn sâu đậm trong dòng
+                chảy văn hóa và chính trị của Việt Nam ở thế kỷ XV.
+            </p>
+            <p class="fade-up">
+                Với tư cách là một nhà chiến lược quân sự tài ba, ông đã đóng góp công lao vô cùng
+                to lớn vào thắng lợi vẻ vang của cuộc khởi nghĩa Lam Sơn. Dưới sự lãnh đạo của Bình
+                Định Vương Lê Lợi, Nguyễn Trãi đã vận dụng nghệ thuật quân sự "mưu phạt tâm công",
+                góp phần quan trọng trong công cuộc kháng chiến chống giặc Minh, giành lại độc lập
+                tự do cho dân tộc.
+            </p>
+            <p class="fade-up">
+                Không chỉ dừng lại ở tài thao lược, Nguyễn Trãi còn là một nhà tư tưởng lớn mang
+                tầm vóc thời đại. Ông đã nâng cao tư tưởng yêu nước thương dân truyền thống lên một
+                tầm cao mới, xem "dân là gốc của nước". Suốt cuộc đời, ông kiên trì theo đuổi lý
+                tưởng nhân nghĩa với mục đích "trừ bạo, yên dân".
+            </p>
+            <p class="fade-up">
+                Bên cạnh sự nghiệp chính trị, ông còn để lại một di sản văn chương đồ sộ, phong phú
+                về cả chữ Hán lẫn chữ Nôm, tiêu biểu là "Bình Ngô đại cáo" – áng thiên cổ hùng văn
+                bất hủ. Với những đóng góp vĩ đại, vào năm 1980, UNESCO đã vinh danh ông là Danh
+                nhân văn hóa thế giới.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- ===== STATS ===== -->
+<div class="stats-section">
+    <div class="stats-grid">
+        <div class="stat-item fade-up">
+            <div class="stat-number"><span class="counter" data-target="600">0</span>+</div>
+            <div class="stat-label">Năm lịch sử</div>
+        </div>
+        <div class="stat-item fade-up">
+            <div class="stat-number"><span class="counter" data-target="254">0</span></div>
+            <div class="stat-label">Bài thơ Nôm</div>
+        </div>
+        <div class="stat-item fade-up">
+            <div class="stat-number"><span class="counter" data-target="105">0</span></div>
+            <div class="stat-label">Bài thơ Hán</div>
+        </div>
+        <div class="stat-item fade-up">
+            <div class="stat-number"><span class="counter" data-target="1980">0</span></div>
+            <div class="stat-label">UNESCO vinh danh</div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== HUB SECTION ===== -->
+<section class="hub-section" id="hubSection">
+    <div class="section-header fade-up">
+        <h2>Khám Phá</h2>
+        <div class="section-divider"></div>
+        <p class="section-subtitle">Chọn một chủ đề để bắt đầu hành trình tìm hiểu về Nguyễn Trãi</p>
+    </div>
+    <div class="hub-grid">
+        <div class="hub-card fade-up" data-page="cuocdoi" style="animation-delay:0.1s">
+            <span class="hub-card-num">01</span>
+            <div class="hub-card-icon"><i class="fa-solid fa-book-open-reader"></i></div>
+            <div class="hub-card-title">Cuộc Đời</div>
+            <div class="hub-card-desc">Tiểu sử bậc anh hùng, danh nhân văn hóa thế giới</div>
+        </div>
+        <div class="hub-card fade-up" data-page="timeline" style="animation-delay:0.2s">
+            <span class="hub-card-num">02</span>
+            <div class="hub-card-icon"><i class="fa-solid fa-clock-rotate-left"></i></div>
+            <div class="hub-card-title">Niên Biểu</div>
+            <div class="hub-card-desc">Dấu mốc quan trọng từ 1380 đến 1980</div>
+        </div>
+        <div class="hub-card fade-up" data-page="vanhoc" style="animation-delay:0.3s">
+            <span class="hub-card-num">03</span>
+            <div class="hub-card-icon"><i class="fa-solid fa-feather-pointed"></i></div>
+            <div class="hub-card-title">Văn Học</div>
+            <div class="hub-card-desc">Sự nghiệp văn chương đồ sộ, phong phú</div>
+        </div>
+        <div class="hub-card fade-up" data-page="tacpham" style="animation-delay:0.4s">
+            <span class="hub-card-num">04</span>
+            <div class="hub-card-icon"><i class="fa-solid fa-scroll"></i></div>
+            <div class="hub-card-title">Tác Phẩm</div>
+            <div class="hub-card-desc">Bình Ngô đại cáo, Quốc âm thi tập...</div>
+        </div>
+        <div class="hub-card fade-up" data-page="disan" style="animation-delay:0.5s">
+            <span class="hub-card-num">05</span>
+            <div class="hub-card-icon"><i class="fa-solid fa-landmark"></i></div>
+            <div class="hub-card-title">Di Sản</div>
+            <div class="hub-card-desc">Tầm ảnh hưởng trường tồn qua sáu thế kỷ</div>
+        </div>
+        <div class="hub-card fade-up" data-page="tracnghiem" style="animation-delay:0.6s">
+            <span class="hub-card-num">06</span>
+            <div class="hub-card-icon"><i class="fa-solid fa-brain"></i></div>
+            <div class="hub-card-title">Trắc Nghiệm</div>
+            <div class="hub-card-desc">Kiểm tra kiến thức của bạn</div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== TIMELINE ===== -->
+<div class="timeline-section" id="timeline">
+    <div class="section-header fade-up" style="max-width:1400px;margin:0 auto;">
+        <h2>Niên Biểu</h2>
+        <div class="section-divider"></div>
+        <p class="section-subtitle">Những dấu mốc quan trọng trong cuộc đời Nguyễn Trãi</p>
+    </div>
+    <div class="timeline">
+        <div class="tl-item fade-left">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+                <div class="tl-year">1380</div>
+                <div class="tl-title">Chào đời</div>
+                <div class="tl-desc">Nguyễn Trãi sinh tại làng Chi Ngại, huyện Phượng Sơn (nay thuộc Chí Linh, Hải Dương), trong một gia đình có truyền thống văn hóa và yêu nước.</div>
+            </div>
+        </div>
+        <div class="tl-item fade-right">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+                <div class="tl-year">1400</div>
+                <div class="tl-title">Đỗ Thái học sinh</div>
+                <div class="tl-desc">Năm 20 tuổi, Nguyễn Trãi đỗ Thái học sinh (tiến sĩ) và ra làm quan dưới triều nhà Hồ, bắt đầu sự nghiệp phục vụ đất nước.</div>
+            </div>
+        </div>
+        <div class="tl-item fade-left">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+                <div class="tl-year">1407</div>
+                <div class="tl-title">Nước mất, nhà tan</div>
+                <div class="tl-desc">Giặc Minh xâm lược, nhà Hồ sụp đổ. Cha ông – Nguyễn Phi Khanh – bị bắt sang Trung Quốc. Nguyễn Trãi nung nấu chí lớn cứu nước.</div>
+            </div>
+        </div>
+        <div class="tl-item fade-right">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+                <div class="tl-year">1416</div>
+                <div class="tl-title">Gia nhập khởi nghĩa Lam Sơn</div>
+                <div class="tl-desc">Nguyễn Trãi dâng "Bình Ngô sách" lên Lê Lợi, đề ra chiến lược đánh đuổi quân Minh, trở thành quân sư tài ba của nghĩa quân.</div>
+            </div>
+        </div>
+        <div class="tl-item fade-left">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+                <div class="tl-year">1428</div>
+                <div class="tl-title">Bình Ngô đại cáo</div>
+                <div class="tl-desc">Sau cuộc kháng chiến chống giặc Minh thắng lợi, Nguyễn Trãi viết "Bình Ngô đại cáo" theo lệnh của Lê Lợi - tuyên bố trước toàn dân về công cuộc kháng chiến thắng lợi - Tác phẩm được nhận định là một "bản tuyên ngôn độc lập của dân tộc"</div>
+            </div>
+        </div>
+        <div class="tl-item fade-right">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+                <div class="tl-year">1442</div>
+                <div class="tl-title">Vụ án Lệ Chi Viên</div>
+                <div class="tl-desc">Nguyễn Trãi bị oan trong vụ án Lệ Chi Viên, chịu án "tru di tam tộc" – một bi kịch đau thương của lịch sử Việt Nam.</div>
+            </div>
+        </div>
+        <div class="tl-item fade-left">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+                <div class="tl-year">1464</div>
+                <div class="tl-title">Được minh oan</div>
+                <div class="tl-desc">Vua Lê Thánh Tông minh oan cho Nguyễn Trãi, truy tặng tước hiệu và ca ngợi: "Ức Trai tâm thượng quang Khuê tảo" (Tấm lòng Ức Trai sáng tựa sao Khuê).</div>
+            </div>
+        </div>
+        <div class="tl-item fade-right">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+                <div class="tl-year">1980</div>
+                <div class="tl-title">UNESCO vinh danh</div>
+                <div class="tl-desc">Nhân kỷ niệm 600 năm ngày sinh, UNESCO vinh danh Nguyễn Trãi là Danh nhân văn hóa thế giới – sự công nhận xứng đáng cho những đóng góp vĩ đại của ông.</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== VĂN HỌC ===== -->
+<section id="vanhoc" class="section">
+    <div class="section-header fade-up">
+        <h2>Sự Nghiệp Văn Học</h2>
+        <div class="section-divider"></div>
+        <p class="section-subtitle">Di sản văn chương vĩ đại của dân tộc</p>
+    </div>
+    <div class="bio-card fade-scale">
+        <div class="bio-image">
+            <img src="https://tse3.mm.bing.net/th/id/OIP.xmCcFoy4lMTNtpAnoPqISgHaKp?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Sự nghiệp văn học Nguyễn Trãi">
+        </div>
+        <div class="bio-text">
+            <p class="fade-up">
+                Nguyễn Trãi đã để lại cho hậu thế một sự nghiệp văn chương vô cùng phong phú,
+                đa dạng, đóng vai trò đặt nền móng cho sự phát triển của văn học dân tộc.
+                Ông là một tác giả lớn ở thế kỷ XV với những đóng góp đặc sắc ở cả văn nghị luận
+                và thơ trữ tình.
+            </p>
+            <p class="fade-up">
+                Về văn nghị luận, ông được xem là bậc thầy với những áng văn mang tính chiến đấu
+                sắc bén và sức thuyết phục mạnh mẽ. Tiêu biểu nhất là <strong>Bình Ngô đại cáo</strong> –
+                bản tuyên ngôn độc lập thứ hai của dân tộc, một "thiên cổ hùng văn" bất hủ.
+                Ngoài ra còn có <strong>Quân trung từ mệnh tập</strong>, <strong>Dư địa chí</strong> và nhiều tác phẩm
+                có giá trị lịch sử sâu sắc.
+            </p>
+            <p class="fade-up">
+                Về thơ ca, Nguyễn Trãi đạt được những thành tựu rực rỡ ở cả chữ Hán và chữ Nôm.
+                Đặc biệt, <strong>Quốc âm thi tập</strong> đã đặt nền móng cho thơ ca tiếng Việt,
+                thể hiện tình yêu thiên nhiên và tấm lòng luôn hướng về nhân dân.
+            </p>
+            <p class="fade-up">
+                Toàn bộ di sản văn học của ông là một bản hùng ca về lòng yêu nước và niềm tự hào dân tộc,
+                khẳng định tầm vóc của một danh nhân văn hóa thế giới.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- ===== QUOTE BANNER ===== -->
+<div class="quote-banner">
+    <div class="fade-up">
+        <p class="quote-text">Việc nhân nghĩa cốt ở yên dân,<br>Quân điếu phạt trước lo trừ bạo.</p>
+        <p class="quote-author">&mdash; Bình Ngô Đại Cáo &mdash;</p>
+    </div>
+</div>
+
+<!-- ===== TÁC PHẨM ===== -->
+<section id="tacpham" class="section">
+    <div class="section-header fade-up">
+        <h2>Tác Phẩm Tiêu Biểu</h2>
+        <div class="section-divider"></div>
+        <p class="section-subtitle">Nhấn vào mỗi tác phẩm để khám phá nội dung chi tiết</p>
+    </div>
+    <div class="works">
+        <div class="work-item fade-up" onclick="showWork(0)">
+            <img src="https://th.bing.com/th/id/OIP.yBfu_yCxGQ5VWfZ5mElaDwHaKk?w=127&h=181&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Bình Ngô đại cáo">
+            <div class="overlay">
+                <div class="work-title">Bình Ngô đại cáo</div>
+            </div>
+        </div>
+        <div class="work-item fade-up" onclick="showWork(1)">
+            <img src="https://th.bing.com/th/id/OIP.NT85jQhde_Iacbbxb7MxmwHaLK?w=119&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Quốc âm thi tập">
+            <div class="overlay">
+                <div class="work-title">Quốc âm thi tập</div>
+            </div>
+        </div>
+        <div class="work-item fade-up" onclick="showWork(2)">
+            <img src="https://static.oreka.vn/500-500_8684e945-86a2-465e-b601-1db9021a3d8b" alt="Quân trung từ mệnh tập">
+            <div class="overlay">
+                <div class="work-title">Quân trung từ mệnh tập</div>
+            </div>
+        </div>
+    </div>
+    <div id="work-display" class="work-display">
+        <h3 id="work-title"></h3>
+        <div id="work-text" class="full-text"></div>
+    </div>
+</section>
+
+<!-- ===== DI SẢN ===== -->
+<section id="disan" class="section">
+    <div class="section-header fade-up">
+        <h2>Di Sản &amp; Tầm Ảnh Hưởng</h2>
+        <div class="section-divider"></div>
+        <p class="section-subtitle">Những giá trị trường tồn qua sáu thế kỷ</p>
+    </div>
+    <div class="legacy-grid">
+        <div class="legacy-card fade-up">
+            <div class="legacy-icon"><i class="fa-solid fa-landmark"></i></div>
+            <h3>Tư tưởng chính trị</h3>
+            <p>Tư tưởng "dân là gốc của nước" và triết lý nhân nghĩa của ông đã trở thành nền tảng tư tưởng cho nhiều thế hệ lãnh đạo và trí thức Việt Nam.</p>
+        </div>
+        <div class="legacy-card fade-up">
+            <div class="legacy-icon"><i class="fa-solid fa-feather-pointed"></i></div>
+            <h3>Văn học dân tộc</h3>
+            <p>Ông là người đặt nền móng cho thơ ca chữ Nôm – tiếng Việt, mở đường cho sự phát triển rực rỡ của văn học dân tộc ở các thế kỷ sau.</p>
+        </div>
+        <div class="legacy-card fade-up">
+            <div class="legacy-icon"><i class="fa-solid fa-chess-knight"></i></div>
+            <h3>Nghệ thuật quân sự</h3>
+            <p>Chiến lược "mưu phạt tâm công" – đánh vào lòng người – là đỉnh cao của nghệ thuật quân sự Việt Nam, vẫn được nghiên cứu và ứng dụng đến ngày nay.</p>
+        </div>
+        <div class="legacy-card fade-up">
+            <div class="legacy-icon"><i class="fa-solid fa-earth-asia"></i></div>
+            <h3>Danh nhân UNESCO</h3>
+            <p>Năm 1980, UNESCO vinh danh Nguyễn Trãi là Danh nhân văn hóa thế giới – khẳng định tầm vóc quốc tế của ông đối với nhân loại.</p>
+        </div>
+        <div class="legacy-card fade-up">
+            <div class="legacy-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+            <h3>Dư địa chí</h3>
+            <p>Tác phẩm địa lý đầu tiên của Việt Nam, ghi chép chi tiết về lãnh thổ, phong tục và sản vật – đóng góp to lớn cho nghiên cứu lịch sử và địa lý.</p>
+        </div>
+        <div class="legacy-card fade-up">
+            <div class="legacy-icon"><i class="fa-solid fa-scroll"></i></div>
+            <h3>Tuyên ngôn độc lập</h3>
+            <p>"Bình Ngô đại cáo" được xem là bản tuyên ngôn độc lập thứ hai của Việt Nam, khẳng định chủ quyền và nền văn hiến ngàn năm của dân tộc.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ===== TRẮC NGHIỆM ===== -->
+<section id="tracnghiem" class="quiz-section">
+    <div class="section-header fade-up" style="max-width:1400px;margin:0 auto 60px;">
+        <h2>Trắc Nghiệm</h2>
+        <div class="section-divider"></div>
+        <p class="section-subtitle">Kiểm tra kiến thức của bạn về cuộc đời Nguyễn Trãi</p>
+    </div>
+    <div class="quiz-container fade-up">
+        <div class="quiz-progress">
+            <div class="quiz-progress-bar">
+                <div class="quiz-progress-fill" id="quizProgressFill"></div>
+            </div>
+            <div class="quiz-progress-text" id="quizProgressText">0 / 5</div>
+        </div>
+        <div class="quiz-card">
+            <div id="quizBody">
+                <div class="quiz-question-number" id="quizQNum">Câu hỏi 1</div>
+                <div class="quiz-question" id="quizQuestion"></div>
+                <div class="quiz-options" id="quizOptions"></div>
+                <div class="quiz-explanation" id="quizExplanation"></div>
+            </div>
+            <div class="quiz-result" id="quizResult">
+                <div class="quiz-result-icon" id="quizResultIcon"></div>
+                <div class="quiz-result-score" id="quizResultScore"></div>
+                <div class="quiz-result-label">câu trả lời đúng</div>
+                <div class="quiz-result-message" id="quizResultMsg"></div>
+            </div>
+            <div class="quiz-nav">
+                <button class="quiz-btn" id="quizPrev" disabled><i class="fa-solid fa-arrow-left"></i> Trước</button>
+                <button class="quiz-btn primary" id="quizNext">Tiếp <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== BACK TO TOP ===== -->
+<button class="back-to-top" id="backToTop" aria-label="Về đầu trang">
+    <i class="fa-solid fa-arrow-up"></i>
+</button>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-column">
+            <h2 class="footer-logo">Nguyễn Trãi</h2>
+            <p>
+                Trang web tri thức Ngữ Văn 10, nơi tôn vinh cuộc đời và sự nghiệp
+                của danh nhân văn hóa thế giới Nguyễn Trãi (1380 – 1442).
+            </p>
+            <div class="social-links">
+                <a href="https://facebook.com" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="https://youtube.com" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                <a href="https://instagram.com" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+        </div>
+        <div class="footer-column">
+            <h3>Khám phá</h3>
+            <ul class="footer-links">
+                <li><a href="javascript:void(0)" data-section="cuocdoi">Cuộc đời</a></li>
+                <li><a href="javascript:void(0)" data-section="timeline">Niên biểu</a></li>
+                <li><a href="javascript:void(0)" data-section="vanhoc">Văn học</a></li>
+                <li><a href="javascript:void(0)" data-section="tacpham">Tác phẩm</a></li>
+                <li><a href="javascript:void(0)" data-section="disan">Di sản</a></li>
+                <li><a href="javascript:void(0)" data-section="tracnghiem">Trắc nghiệm</a></li>
+            </ul>
+        </div>
+        <div class="footer-column">
+            <h3>Liên hệ</h3>
+            <ul class="footer-links">
+                <li><a href="https://mail.google.com"><i class="fa-solid fa-envelope" style="width:18px"></i> noname@gmail.com</a></li>
+                <li><a href="https://maps.google.com"><i class="fa-solid fa-location-dot" style="width:18px"></i> Cần Thơ, Việt Nam</a></li>
+                <li><a href="#"><i class="fa-solid fa-phone" style="width:18px"></i> 0123 456 789</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        &copy; 2026 Nhóm Noname &bull; All rights reserved
+    </div>
+</footer>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+// ===== DARK / LIGHT MODE =====
+(function() {
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+        document.documentElement.classList.add('light');
+    }
+    window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', function(event) {
+        if (event.matches) {
+            document.documentElement.classList.add('light');
+        } else {
+            document.documentElement.classList.remove('light');
+        }
+    });
+})();
+
+// ===== PRELOADER =====
+window.addEventListener('load', function() {
+    var preloader = document.getElementById('preloader');
+    setTimeout(function() {
+        preloader.classList.add('hidden');
+    }, 800);
+    // Fix auto scroll on reload
+    if (window.location.hash) {
+        history.replaceState(null, null, ' ');
+        window.scrollTo(0, 0);
+    }
+});
+
+// ===== PARTICLES (Canvas) =====
+(function() {
+    var canvas = document.getElementById('particlesCanvas');
+    if (!canvas) return;
+    var ctx = canvas.getContext('2d');
+    var particles = [];
+    var particleCount = 40;
+
+    function resize() {
+        var header = canvas.parentElement;
+        canvas.width = header.offsetWidth;
+        canvas.height = header.offsetHeight;
+    }
+
+    function createParticle() {
+        return {
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            size: Math.random() * 2.5 + 0.5,
+            speedY: -(Math.random() * 0.3 + 0.1),
+            speedX: (Math.random() - 0.5) * 0.3,
+            opacity: Math.random() * 0.5 + 0.2,
+            fadeDir: Math.random() > 0.5 ? 0.003 : -0.003
+        };
+    }
+
+    function init() {
+        resize();
+        particles = [];
+        for (var i = 0; i < particleCount; i++) {
+            particles.push(createParticle());
+        }
+    }
+
+    function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (var i = 0; i < particles.length; i++) {
+            var p = particles[i];
+            p.x += p.speedX;
+            p.y += p.speedY;
+            p.opacity += p.fadeDir;
+            if (p.opacity <= 0.1 || p.opacity >= 0.7) p.fadeDir *= -1;
+            if (p.y < -10 || p.x < -10 || p.x > canvas.width + 10) {
+                particles[i] = createParticle();
+                particles[i].y = canvas.height + 10;
+            }
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(212,175,55,' + p.opacity + ')';
+            ctx.fill();
+        }
+        requestAnimationFrame(animate);
+    }
+
+    init();
+    animate();
+    window.addEventListener('resize', resize);
+})();
+
+// ===== SCROLL ANIMATION (IntersectionObserver) =====
+var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('show');
+        }
+    });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.fade-up, .fade-scale, .fade-left, .fade-right')
+    .forEach(function(el) { observer.observe(el); });
+
+// ===== STAGGERED ANIMATION FOR TIMELINE =====
+var tlObserver = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+            var items = entry.target.querySelectorAll('.tl-item');
+            items.forEach(function(item, i) {
+                setTimeout(function() {
+                    item.classList.add('show');
+                }, i * 150);
+            });
+            tlObserver.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.1 });
+
+var timelineEl = document.querySelector('.timeline');
+if (timelineEl) { tlObserver.observe(timelineEl); }
+
+// ===== COUNTER ANIMATION =====
+var counterDone = false;
+var counterObserver = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+        if (entry.isIntersecting && !counterDone) {
+            counterDone = true;
+            var counters = document.querySelectorAll('.counter');
+            counters.forEach(function(el) {
+                var target = parseInt(el.getAttribute('data-target'), 10);
+                var duration = 2000;
+                var startTime = null;
+                function step(timestamp) {
+                    if (!startTime) startTime = timestamp;
+                    var progress = Math.min((timestamp - startTime) / duration, 1);
+                    // Ease out cubic
+                    var eased = 1 - Math.pow(1 - progress, 3);
+                    el.textContent = Math.floor(eased * target);
+                    if (progress < 1) {
+                        requestAnimationFrame(step);
+                    } else {
+                        el.textContent = target;
+                    }
+                }
+                requestAnimationFrame(step);
+            });
+        }
+    });
+}, { threshold: 0.3 });
+
+var statsSection = document.querySelector('.stats-section');
+if (statsSection) { counterObserver.observe(statsSection); }
+
+// ===== SMART NAVBAR (hide on scroll down, show on scroll up) =====
+var lastScrollY = 0;
+var navbar = document.getElementById('mainNav');
+var scrollThreshold = 5;
+
+function handleNavScroll() {
+    var currentY = window.scrollY;
+    if (currentY < 100) {
+        navbar.classList.remove('nav-hidden');
+        lastScrollY = currentY;
+        return;
+    }
+    if (currentY - lastScrollY > scrollThreshold) {
+        navbar.classList.add('nav-hidden');
+    } else if (lastScrollY - currentY > scrollThreshold) {
+        navbar.classList.remove('nav-hidden');
+    }
+    lastScrollY = currentY;
+}
+
+window.addEventListener('scroll', handleNavScroll, { passive: true });
+
+// ===== NAVBAR ACTIVE HIGHLIGHT =====
+var navLinks = document.querySelectorAll('.navbar a[data-section]');
+var navSections = [];
+navLinks.forEach(function(link) {
+    var id = link.getAttribute('data-section');
+    var sec = document.getElementById(id);
+    if (sec) navSections.push({ el: sec, link: link });
+});
+
+function updateNav() {
+    if (typeof currentPageId !== 'undefined' && currentPageId) return;
+    var scrollPos = window.scrollY + 150;
+    var activeLink = null;
+    navSections.forEach(function(s) {
+        if (s.el.offsetTop <= scrollPos) {
+            activeLink = s.link;
+        }
+    });
+    navLinks.forEach(function(l) { l.classList.remove('active'); });
+    if (activeLink) activeLink.classList.add('active');
+}
+
+window.addEventListener('scroll', updateNav, { passive: true });
+updateNav();
+
+// ===== HAMBURGER MENU =====
+var hamburgerBtn = document.getElementById('hamburgerBtn');
+var navLinksEl = document.getElementById('navLinks');
+var hamburgerIcon = document.getElementById('hamburgerIcon');
+
+hamburgerBtn.addEventListener('click', function() {
+    var isOpen = navLinksEl.classList.toggle('open');
+    hamburgerIcon.className = isOpen ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
+});
+
+// Close menu on link click (mobile)
+navLinksEl.querySelectorAll('a').forEach(function(link) {
+    link.addEventListener('click', function() {
+        navLinksEl.classList.remove('open');
+        hamburgerIcon.className = 'fa-solid fa-bars';
+    });
+});
+
+// ===== NAVIGATION CLICK HANDLERS (scrollIntoView) =====
+// Reveal all animated elements currently in or near the viewport
+function revealInViewport() {
+    var animated = document.querySelectorAll('.fade-up, .fade-scale, .fade-left, .fade-right');
+    var viewTop = window.scrollY - 100;
+    var viewBottom = window.scrollY + window.innerHeight + 200;
+    animated.forEach(function(el) {
+        var elTop = el.getBoundingClientRect().top + window.scrollY;
+        var elBot = elTop + el.offsetHeight;
+        if (elBot >= viewTop && elTop <= viewBottom) {
+            el.classList.add('show');
+        }
+    });
+}
+
+// Scroll to a section by id — delegates to page navigation
+function scrollToSection(sectionId) {
+    var target = document.getElementById(sectionId);
+    if (!target) return;
+    navbar.classList.remove('nav-hidden');
+    // Use page navigation system if available
+    if (typeof showPage === 'function') {
+        showPage(sectionId);
+    }
+}
+
+// Attach click handlers to ALL links with data-section attribute
+document.querySelectorAll('[data-section]').forEach(function(link) {
+    link.addEventListener('click', function(e) {
+        e.preventDefault();
+        var sectionId = this.getAttribute('data-section');
+        scrollToSection(sectionId);
+    });
+});
+
+// ===== GLOBAL SAFETY TIMEOUT =====
+// Force-reveal visible hub/stats animated elements after 4 seconds
+setTimeout(function() {
+    var hubEl = document.getElementById('hubSection');
+    var statsEl = document.querySelector('.stats-section');
+    [hubEl, statsEl].forEach(function(container) {
+        if (container) {
+            container.querySelectorAll('.fade-up, .fade-scale, .fade-left, .fade-right').forEach(function(el) {
+                el.classList.add('show');
+            });
+        }
+    });
+}, 4000);
+
+// Also reveal on every scroll event as ultimate fallback
+var scrollRevealThrottled = false;
+window.addEventListener('scroll', function() {
+    if (!scrollRevealThrottled) {
+        scrollRevealThrottled = true;
+        setTimeout(function() {
+            revealInViewport();
+            scrollRevealThrottled = false;
+        }, 150);
+    }
+}, { passive: true });
+
+// ===== PROGRESS BAR =====
+var progressBar = document.getElementById('progressBar');
+
+function updateProgress() {
+    var scrollTop = window.scrollY;
+    var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    var progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    progressBar.style.width = progress + '%';
+}
+
+window.addEventListener('scroll', updateProgress, { passive: true });
+
+// ===== BACK TO TOP =====
+var backToTopBtn = document.getElementById('backToTop');
+
+function toggleBackToTop() {
+    if (window.scrollY > 500) {
+        backToTopBtn.classList.add('visible');
+    } else {
+        backToTopBtn.classList.remove('visible');
+    }
+}
+
+window.addEventListener('scroll', toggleBackToTop, { passive: true });
+
+backToTopBtn.addEventListener('click', function() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// ===== TÁC PHẨM TOGGLE =====
+var worksData = [
+    {
+        title: "BÌNH NGÔ ĐẠI CÁO",
+        content: "Việc nhân nghĩa cốt ở yên dân,\nQuân điếu phạt trước lo trừ bạo.\n\nNhư nước Đại Việt ta từ trước,\nVốn xưng nền văn hiến đã lâu.\nNúi sông bờ cõi đã chia,\nPhong tục Bắc Nam cũng khác.\nTừ Triệu, Đinh, Lý, Trần bao đời gây nền độc lập,\nCùng Hán, Đường, Tống, Nguyên mỗi bên xưng đế một phương.\nTuy mạnh yếu từng lúc khác nhau,\nSong hào kiệt đời nào cũng có.\n\nVậy nên:\nLưu Cung tham công nên thất bại,\nTriệu Tiết thích lớn phải tiêu vong.\nCửa Hàm Tử bắt sống Toa Đô,\nSông Bạch Đằng giết tươi Ô Mã.\nViệc xưa xem xét,\nChứng cớ còn ghi.\n\nVừa rồi:\nNhân họ Hồ chính sự phiền hà,\nĐể trong nước lòng dân oán hận.\nQuân cuồng Minh thừa cơ gây họa,\nBọn gian tà còn bán nước cầu vinh.\nNướng dân đen trên ngọn lửa hung tàn,\nVùi con đỏ xuống dưới hầm tai vạ.\nDối trời lừa dân đủ muôn nghìn kế,\nGây binh kết oán trải hai mươi năm.\nBại nhân nghĩa nát cả đất trời,\nNặng thuế khóa sạch không đầm núi.\n\nNgười bị ép xuống biển dòng lưng mò ngọc, ngán thay cá mập thuồng luồng.\nKẻ bị đem vào núi đãi cát tìm vàng, khốn nỗi rừng sâu nước độc.\nVét sản vật, bắt chim trả,\nNhiễu nhân dân, bẫy hươu đen.\nTàn hại cả giống côn trùng cây cỏ,\nNheo nhóc thay kẻ góa bụa khốn cùng.\nThằng há miệng, đứa nhe răng,\nMáu mỡ bấy no nê chưa chán.\n\nVậy mà:\nTrời đất chẳng dung tha,\nNhân dân đều oán giận.\n\nTa đây:\nNúi Lam Sơn dấy nghĩa,\nChốn hoang dã nương mình.\nNgẫm thù lớn há đội trời chung,\nCăm giặc nước thề không cùng sống.\n\nĐau lòng nhức óc chốc đà mười mấy năm trời,\nNếm mật nằm gai há phải một hai sớm tối.\nQuên ăn vì giận, sách lược thao suy xét đã tinh,\nNgẫm trước đến nay, lẽ hưng phế đắn đo càng kỹ.\n\nNhững trằn trọc trong cơn mộng mị,\nChỉ băn khoăn một nỗi đồ hồi.\nVừa khi cờ nghĩa dấy lên,\nChính lúc quân thù đang mạnh.\n\nLại ngặt vì:\nTuấn kiệt như sao buổi sớm,\nNhân tài như lá mùa thu.\nViệc bôn tẩu thiếu kẻ đỡ đần,\nNơi duy ác hiếm người bàn bạc.\n\nNhưng:\nLấy đại nghĩa để thắng hung tàn,\nĐem chí nhân để thay cường bạo.\n\nTrận Bồ Đằng sấm vang chớp giật,\nMiền Trà Lân trúc chẻ tro bay.\nSĩ khí đã hăng,\nQuân thanh càng mạnh.\n\nTrần Trí, Sơn Thọ nghe hơi mà mất vía,\nLý An, Phương Chính nín thở cầu thoát thân.\nThừa thắng ruổi dài, Tây Kinh quân ta chiếm lại,\nTuyển binh tiến đánh, Đông Đô đất cũ thu về.\n\nNinh Kiều máu chảy thành sông, tanh trôi vạn dặm,\nTốt Động thây chất đầy nội, nhơ để nghìn năm.\nPhúc tâm quân giặc phải tan,\nVũ khí giặc phải bỏ.\n\nĐô đốc Thôi Tụ lê gối dâng tờ tạ tội,\nThượng thư Hoàng Phúc trói tay để tự xin hàng.\n\nĐánh một trận sạch không kình ngạc,\nĐánh hai trận tan tác chim muông.\n\nCơn gió to trút sạch lá khô,\nTổ kiến hổng sụt toang đê vỡ.\n\nĐô đốc Vương Thông mưu cao chẳng kịp,\nTướng giặc Liễu Thăng trí dũng đều cùng.\n\nTrận Chi Lăng, Liễu Thăng thất thế,\nTrận Mã Yên, Liễu Thăng cụt đầu.\nNgày mười tám, trận Chi Lăng, Liễu Thăng thất thế,\nNgày hai mươi, trận Mã Yên, Liễu Thăng cụt đầu.\n\nNgày hăm lăm, bá tước Lương Minh bại trận tử vong,\nNgày hăm tám, thượng thư Lý Khánh cùng kế tự vẫn.\n\nThuận đà ta đưa lưỡi dao sắc,\nChém đầu tướng giặc.\n\nChẳng đánh mà người tự khuất,\nChẳng cần binh mà quân tự tan.\n\nXã tắc từ đây vững bền,\nGiang sơn từ đây đổi mới.\nKiền khôn bĩ rồi lại thái,\nNhật nguyệt hối rồi lại minh.\n\nNgàn năm vết nhục nhã sạch làu,\nMuôn thuở nền thái bình vững chắc.\n\nÂu cũng nhờ trời đất tổ tông linh thiêng ngầm giúp,\nMới được như vậy."
+    },
+    {
+        title: "QUỐC ÂM THI TẬP",
+        content: "Quốc âm thi tập là tập thơ chữ Nôm tiêu biểu của Nguyễn Trãi, đánh dấu bước phát triển quan trọng của văn học tiếng Việt. Tác phẩm thể hiện tâm hồn thanh cao, tình yêu thiên nhiên sâu sắc và lối sống giản dị, gần gũi với đời sống thường dân. Qua những vần thơ mộc mạc mà tinh tế, Nguyễn Trãi đã góp phần đặt nền móng cho thơ ca dân tộc.\n\nMột số tác phẩm tiêu biểu:\n• Côn Sơn ca\n• Cảnh ngày hè (Bảo kính cảnh giới – bài 43)\n• Thuật hứng (nhiều bài)\n• Tự thán\n• Mạn thuật"
+    },
+    {
+        title: "QUÂN TRUNG TỪ MỆNH TẬP",
+        content: "Quân trung từ mệnh tập gồm thư từ qua lại với các tướng tá nhà Minh và văn răn bảo tướng sĩ, các thư từ chiêu hàng tướng địch cũng được ông tổng hợp chi tiết.\n\nTheo sách Nguyễn Trãi toàn tập, Quân trung từ mệnh tập bắt đầu bằng thư vua Lê Thái Tổ gửi cho quan tổng binh nhà Minh là Trần Trí vào ngày 6 tháng 5, năm Quý Mão (1423).\n\nMột số tác phẩm tiêu biểu:\n• Thư dụ hàng tướng giặc\n• Thư gửi Vương Thông (tướng nhà Minh)\n• Thư khuyên quân Minh rút lui\n• Các bài hịch kêu gọi đầu hàng\n• Mệnh lệnh quân sự của nghĩa quân Lam Sơn"
+    }
+];
+
+var currentIndex = -1;
+
+function showWork(index) {
+    var box = document.getElementById('work-display');
+    var items = document.querySelectorAll('.work-item');
+
+    if (currentIndex === index) {
+        box.style.display = 'none';
+        currentIndex = -1;
+        items.forEach(function(el) { el.classList.remove('active'); });
+        return;
+    }
+
+    document.getElementById('work-title').innerText = worksData[index].title;
+    document.getElementById('work-text').innerText = worksData[index].content;
+
+    box.style.display = 'block';
+    box.style.animation = 'none';
+    box.offsetHeight;
+    box.style.animation = 'slideDown 0.4s ease';
+
+    currentIndex = index;
+
+    items.forEach(function(el) { el.classList.remove('active'); });
+    items[index].classList.add('active');
+
+    box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ===== QUIZ =====
+(function() {
+    var quizData = [
+        {
+            question: "Nguyễn Trãi sinh năm nào và tại đâu?",
+            options: [
+                "1380, làng Chi Ngại, huyện Phượng Sơn (Chí Linh, Hải Dương)",
+                "1385, làng Nhị Khê, huyện Thường Tín (Hà Nội)",
+                "1378, làng Đông Ngạc, huyện Từ Liêm (Hà Nội)",
+                "1382, làng Hạ Hồi, huyện Thường Tín (Hà Nội)"
+            ],
+            correct: 0,
+            explanation: "Nguyễn Trãi sinh năm 1380 tại làng Chi Ngại, huyện Phượng Sơn (nay thuộc Chí Linh, Hải Dương), trong một gia đình có truyền thống văn hóa và yêu nước."
+        },
+        {
+            question: "Năm 20 tuổi, Nguyễn Trãi đạt được thành tựu gì trong sự nghiệp khoa cử?",
+            options: [
+                "Đỗ Hương cống (cử nhân)",
+                "Đỗ Thái học sinh (tiến sĩ)",
+                "Đỗ Trạng nguyên",
+                "Đỗ Bảng nhãn"
+            ],
+            correct: 1,
+            explanation: "Năm 1400, khi mới 20 tuổi, Nguyễn Trãi đỗ Thái học sinh (tương đương tiến sĩ) và ra làm quan dưới triều nhà Hồ."
+        },
+        {
+            question: "Nguyễn Trãi đã dâng lên Lê Lợi tác phẩm nào để đề ra chiến lược đánh đuổi quân Minh?",
+            options: [
+                "Bình Ngô đại cáo",
+                "Quân trung từ mệnh tập",
+                "Bình Ngô sách",
+                "Dư địa chí"
+            ],
+            correct: 2,
+            explanation: "Năm 1416, Nguyễn Trãi dâng \"Bình Ngô sách\" lên Lê Lợi, đề ra chiến lược đánh đuổi quân Minh. Đây là kế sách quan trọng giúp ông trở thành quân sư tài ba của nghĩa quân Lam Sơn."
+        },
+        {
+            question: "Vua nào đã minh oan cho Nguyễn Trãi sau vụ án Lệ Chi Viên?",
+            options: [
+                "Vua Lê Thái Tông",
+                "Vua Lê Nhân Tông",
+                "Vua Lê Thánh Tông",
+                "Vua Lê Hiến Tông"
+            ],
+            correct: 2,
+            explanation: "Năm 1464, vua Lê Thánh Tông minh oan cho Nguyễn Trãi, truy tặng tước hiệu và ca ngợi: \"Ức Trai tâm thượng quang Khuê tảo\" (Tấm lòng Ức Trai sáng tựa sao Khuê)."
+        },
+        {
+            question: "UNESCO vinh danh Nguyễn Trãi là Danh nhân văn hóa thế giới vào năm nào, nhân dịp gì?",
+            options: [
+                "Năm 1975, nhân kỷ niệm 595 năm ngày sinh",
+                "Năm 1990, nhân kỷ niệm 610 năm ngày sinh",
+                "Năm 1980, nhân kỷ niệm 600 năm ngày sinh",
+                "Năm 2000, nhân kỷ niệm 620 năm ngày sinh"
+            ],
+            correct: 2,
+            explanation: "Năm 1980, nhân kỷ niệm 600 năm ngày sinh, UNESCO đã vinh danh Nguyễn Trãi là Danh nhân văn hóa thế giới – sự công nhận xứng đáng cho những đóng góp vĩ đại của ông cho nhân loại."
+        }
+    ];
+
+    var currentQ = 0;
+    var score = 0;
+    var answered = new Array(quizData.length).fill(-1);
+    var totalQ = quizData.length;
+
+    var qNumEl = document.getElementById('quizQNum');
+    var questionEl = document.getElementById('quizQuestion');
+    var optionsEl = document.getElementById('quizOptions');
+    var explanationEl = document.getElementById('quizExplanation');
+    var prevBtn = document.getElementById('quizPrev');
+    var nextBtn = document.getElementById('quizNext');
+    var progressFill = document.getElementById('quizProgressFill');
+    var progressText = document.getElementById('quizProgressText');
+    var quizBody = document.getElementById('quizBody');
+    var quizResult = document.getElementById('quizResult');
+
+    function renderQuestion() {
+        var q = quizData[currentQ];
+        qNumEl.textContent = 'C\u00e2u h\u1ecfi ' + (currentQ + 1);
+        questionEl.textContent = q.question;
+        optionsEl.innerHTML = '';
+        explanationEl.style.display = 'none';
+
+        var letters = ['A', 'B', 'C', 'D'];
+        q.options.forEach(function(opt, i) {
+            var div = document.createElement('div');
+            div.className = 'quiz-option';
+            div.innerHTML = '<span class="option-letter">' + letters[i] + '</span><span>' + opt + '</span>';
+
+            if (answered[currentQ] >= 0) {
+                div.classList.add('disabled');
+                if (i === q.correct) div.classList.add('correct');
+                if (i === answered[currentQ] && i !== q.correct) div.classList.add('wrong');
+            } else {
+                div.addEventListener('click', function() { selectAnswer(i); });
+            }
+            optionsEl.appendChild(div);
+        });
+
+        if (answered[currentQ] >= 0) {
+            explanationEl.innerHTML = '<i class="fa-solid fa-lightbulb"></i> ' + q.explanation;
+            explanationEl.style.display = 'block';
+        }
+
+        prevBtn.disabled = currentQ === 0;
+
+        var answeredCount = answered.filter(function(a) { return a >= 0; }).length;
+        if (currentQ === totalQ - 1 && answeredCount === totalQ) {
+            nextBtn.innerHTML = 'K\u1ebft qu\u1ea3 <i class="fa-solid fa-check"></i>';
+        } else {
+            nextBtn.innerHTML = 'Ti\u1ebfp <i class="fa-solid fa-arrow-right"></i>';
+        }
+        nextBtn.disabled = answered[currentQ] < 0 && currentQ < totalQ;
+
+        updateProgress();
+    }
+
+    function selectAnswer(idx) {
+        answered[currentQ] = idx;
+        if (idx === quizData[currentQ].correct) score++;
+        renderQuestion();
+    }
+
+    function updateProgress() {
+        var answeredCount = answered.filter(function(a) { return a >= 0; }).length;
+        var pct = (answeredCount / totalQ) * 100;
+        progressFill.style.width = pct + '%';
+        progressText.textContent = answeredCount + ' / ' + totalQ;
+    }
+
+    function showResult() {
+        quizBody.style.display = 'none';
+        quizResult.style.display = 'block';
+
+        document.getElementById('quizResultScore').textContent = score + ' / ' + totalQ;
+
+        var icon = document.getElementById('quizResultIcon');
+        var msg = document.getElementById('quizResultMsg');
+
+        if (score === totalQ) {
+            icon.textContent = '\uD83C\uDFC6';
+            msg.textContent = 'Xu\u1ea5t s\u1eafc! B\u1ea1n \u0111\u00e3 tr\u1ea3 l\u1eddi \u0111\u00fang t\u1ea5t c\u1ea3 c\u00e2u h\u1ecfi. Ki\u1ebfn th\u1ee9c v\u1ec1 Nguy\u1ec5n Tr\u00e3i c\u1ee7a b\u1ea1n th\u1eadt tuy\u1ec7t v\u1eddi!';
+        } else if (score >= 3) {
+            icon.textContent = '\u2B50';
+            msg.textContent = 'R\u1ea5t t\u1ed1t! B\u1ea1n c\u00f3 ki\u1ebfn th\u1ee9c kh\u00e1 v\u1eefng v\u1ec1 cu\u1ed9c \u0111\u1eddi Nguy\u1ec5n Tr\u00e3i. H\u00e3y \u0111\u1ecdc l\u1ea1i n\u1ed9i dung \u0111\u1ec3 ho\u00e0n thi\u1ec7n h\u01a1n nh\u00e9!';
+        } else {
+            icon.textContent = '\uD83D\uDCDA';
+            msg.textContent = 'H\u00e3y \u0111\u1ecdc k\u1ef9 ph\u1ea7n Cu\u1ed9c \u0111\u1eddi v\u00e0 Ni\u00ean bi\u1ec3u \u1edf tr\u00ean \u0111\u1ec3 hi\u1ec3u th\u00eam v\u1ec1 Nguy\u1ec5n Tr\u00e3i, sau \u0111\u00f3 th\u1eed l\u1ea1i nh\u00e9!';
+        }
+
+        prevBtn.style.display = 'none';
+        nextBtn.innerHTML = 'L\u00e0m l\u1ea1i <i class="fa-solid fa-rotate-right"></i>';
+        nextBtn.disabled = false;
+    }
+
+    prevBtn.addEventListener('click', function() {
+        if (currentQ > 0) {
+            currentQ--;
+            renderQuestion();
+        }
+    });
+
+    nextBtn.addEventListener('click', function() {
+        if (quizResult.style.display === 'block') {
+            // Reset quiz
+            currentQ = 0;
+            score = 0;
+            answered = new Array(totalQ).fill(-1);
+            quizResult.style.display = 'none';
+            quizBody.style.display = 'block';
+            prevBtn.style.display = '';
+            renderQuestion();
+            return;
+        }
+
+        var answeredCount = answered.filter(function(a) { return a >= 0; }).length;
+        if (currentQ === totalQ - 1 && answeredCount === totalQ) {
+            showResult();
+        } else if (currentQ < totalQ - 1) {
+            currentQ++;
+            renderQuestion();
+        }
+    });
+
+    renderQuestion();
+})();
+
+// ===== PAGE NAVIGATION SYSTEM =====
+(function() {
+    var hubSection = document.getElementById('hubSection');
+    var navBackBtn = document.getElementById('navBackBtn');
+    var quoteBanner = document.querySelector('.quote-banner');
+    var currentPage = null;
+
+    // Make currentPageId accessible to updateNav
+    window.currentPageId = null;
+
+    var pageIds = ['cuocdoi', 'timeline', 'vanhoc', 'tacpham', 'disan', 'tracnghiem'];
+    var pageElements = {};
+    pageIds.forEach(function(id) {
+        pageElements[id] = document.getElementById(id);
+    });
+
+    // Initially hide all page sections
+    pageIds.forEach(function(id) {
+        if (pageElements[id]) pageElements[id].style.display = 'none';
+    });
+
+    window.showPage = function(pageId) {
+        // Hide hub elements
+        if (hubSection) hubSection.style.display = 'none';
+        if (quoteBanner) quoteBanner.style.display = 'none';
+        if (statsSection) statsSection.style.display = 'none';
+
+        // Hide all pages
+        pageIds.forEach(function(id) {
+            if (pageElements[id]) {
+                pageElements[id].style.display = 'none';
+                pageElements[id].classList.remove('page-active');
+            }
+        });
+
+        // Show target page
+        var target = pageElements[pageId];
+        if (target) {
+            // Reset animations for fresh entrance
+            target.querySelectorAll('.fade-up, .fade-scale, .fade-left, .fade-right').forEach(function(el) {
+                el.classList.remove('show');
+            });
+
+            target.style.display = '';
+            void target.offsetHeight; // Force reflow
+            target.classList.add('page-active');
+
+            // Scroll to top of content area
+            navbar.classList.remove('nav-hidden');
+            var navTop = navbar.getBoundingClientRect().top + window.scrollY;
+            window.scrollTo({ top: Math.max(0, navTop - 5), behavior: 'smooth' });
+
+            // Staggered reveal of animated elements
+            [150, 350, 600, 1000, 1500].forEach(function(d) {
+                setTimeout(revealInViewport, d);
+            });
+        }
+
+        // Show back button
+        navBackBtn.style.display = 'flex';
+        currentPage = pageId;
+        window.currentPageId = pageId;
+
+        // Update active nav link
+        navLinks.forEach(function(l) { l.classList.remove('active'); });
+        var activeLink = document.querySelector('.navbar a[data-section="' + pageId + '"]');
+        if (activeLink) activeLink.classList.add('active');
+
+        // Close mobile menu if open
+        var navLinksEl = document.getElementById('navLinks');
+        var hamburgerIcon = document.getElementById('hamburgerIcon');
+        if (navLinksEl) navLinksEl.classList.remove('open');
+        if (hamburgerIcon) hamburgerIcon.className = 'fa-solid fa-bars';
+    };
+
+    window.showHub = function() {
+        // Hide all pages
+        pageIds.forEach(function(id) {
+            if (pageElements[id]) {
+                pageElements[id].style.display = 'none';
+                pageElements[id].classList.remove('page-active');
+            }
+        });
+
+        // Show hub elements
+        if (hubSection) hubSection.style.display = '';
+        if (quoteBanner) quoteBanner.style.display = '';
+        if (statsSection) statsSection.style.display = '';
+
+        // Hide back button
+        navBackBtn.style.display = 'none';
+        currentPage = null;
+        window.currentPageId = null;
+
+        // Clear active nav link
+        navLinks.forEach(function(l) { l.classList.remove('active'); });
+
+        // Scroll to hub
+        if (hubSection) {
+            hubSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        setTimeout(revealInViewport, 300);
+    };
+
+    // Hub card click handlers
+    document.querySelectorAll('.hub-card[data-page]').forEach(function(card) {
+        card.addEventListener('click', function() {
+            var pageId = this.getAttribute('data-page');
+            showPage(pageId);
+        });
+    });
+
+    // Back button handler
+    navBackBtn.addEventListener('click', function() {
+        showHub();
+    });
+})();
+</script>
+
+</body>
+</html>
